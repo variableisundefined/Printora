@@ -1,5 +1,7 @@
 # Pay-to-Print — UPI + Supabase Edition
 
+> Full setup, operations, API, payment verification, printing and troubleshooting guide: [DOCUMENTATION.md](DOCUMENTATION.md)
+
 Vanilla HTML/CSS/JavaScript frontend, Node.js/Express API, Supabase database/private Storage, UPI QR payment request and Python print agent. **No Firebase, Cloudflare or Razorpay integration is used.**
 
 ## Payment behavior — read this

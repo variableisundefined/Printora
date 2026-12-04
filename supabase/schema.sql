@@ -34,3 +34,6 @@ create index if not exists print_orders_payment_review_idx
 
 alter table public.print_orders enable row level security;
 -- No public policies. Backend service-role key accesses this table.
+-- Postgres checks table grants before RLS, so service_role needs them explicitly.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.print_orders to service_role;

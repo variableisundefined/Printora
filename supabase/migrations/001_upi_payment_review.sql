@@ -18,3 +18,9 @@ alter table public.print_orders
 create index if not exists print_orders_payment_review_idx
   on public.print_orders(status, created_at)
   where status = 'payment_review';
+
+-- The backend uses a Supabase secret key, which maps to the service_role
+-- Postgres role. Postgres checks table grants before RLS, so grant access
+-- explicitly or the API will fail with "permission denied for table".
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.print_orders to service_role;
